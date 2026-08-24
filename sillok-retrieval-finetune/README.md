@@ -11,8 +11,8 @@
 [한국어로 이동](#korean)
 
 Fine-tuning code for the retrieval models described in the accompanying paper,
-*Archive-Specific Retrieval for Historical RAG: Fine-Tuning and Expert
-Evaluations on the Veritable Records of the Chosŏn Dynasty*. The paper calls the
+*Fine-Tuned Embeddings in Historical RAG: Benchmark Performance and Expert
+Evaluation on the Veritable Records of the Chosŏn Dynasty*. The paper calls the
 archive the Sillok (Chosŏn wangjo sillok, 朝鮮王朝實錄; Chosŏn is also romanized
 as Joseon), and so does the code. Each Sillok entry is a dated unit of metadata,
 an editorial title in modern Korean, and a body in Classical Chinese. The
@@ -230,8 +230,8 @@ Apache License 2.0.
 
 [Go to English](#english)
 
-이 폴더는 동봉 논문 *Archive-Specific Retrieval for Historical RAG:
-Fine-Tuning and Expert Evaluations on the Veritable Records of the Chosŏn
+이 폴더는 동봉 논문 *Fine-Tuned Embeddings in Historical RAG: Benchmark
+Performance and Expert Evaluation on the Veritable Records of the Chosŏn
 Dynasty*에서 설명한 검색 모델의 파인튜닝 코드를 제공합니다. 논문과 코드는
 조선왕조실록(朝鮮王朝實錄; Chosŏn은 Joseon으로도 표기)을 Sillok이라고
 부릅니다. 실록의 각 기사는 날짜 관련 metadata, 현대 한국어로 작성된 편집

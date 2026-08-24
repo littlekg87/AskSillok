@@ -25,6 +25,11 @@ historical retrieval project built on the Annals of the Joseon Dynasty. The
 research asks whether a domain-adapted Qwen3 embedding model retrieves more
 useful historical passages than its unchanged base model.
 
+It supports the paper *Fine-Tuned Embeddings in Historical RAG: Benchmark
+Performance and Expert Evaluation on the Veritable Records of the Chosŏn
+Dynasty* by preserving the retrieval corpus and the base/adapted embeddings in
+a database-neutral archive format.
+
 The package turns prepared Sillok articles into two comparable embedding sets:
 
 - **base vectors** produced by an unchanged Qwen3 embedding model;
@@ -423,6 +428,11 @@ in the corresponding data and model documentation.
 재현 패키지입니다. 연구의 핵심 질문은 역사 자료에 맞게 domain adaptation한
 Qwen3 embedding 모델이 수정하지 않은 base 모델보다 역사 연구에 유용한 실록
 기사를 더 잘 검색하는지 확인하는 것입니다.
+
+이 패키지는 논문 *Fine-Tuned Embeddings in Historical RAG: Benchmark
+Performance and Expert Evaluation on the Veritable Records of the Chosŏn
+Dynasty*에서 사용한 검색 corpus와 base/adapted embedding을 특정 database에
+종속되지 않는 archive 형식으로 보존합니다.
 
 이 패키지는 같은 실록 문서에서 서로 비교 가능한 두 종류의 embedding을
 생성합니다.

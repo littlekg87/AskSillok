@@ -16,6 +16,10 @@ Sillok). One package reproduces domain adaptation of the embedding model; the
 other builds a database-neutral vector archive with the base and adapted
 models.
 
+This repository accompanies the paper *Fine-Tuned Embeddings in Historical
+RAG: Benchmark Performance and Expert Evaluation on the Veritable Records of
+the Chosŏn Dynasty*.
+
 ### Repository layout
 
 | Directory | Role | Documentation |
@@ -133,6 +137,10 @@ outside this repository must carry their own license files.
 함께 제공합니다. 하나는 embedding 모델의 도메인 적응 과정을 재현하고, 다른
 하나는 base 모델과 adapted 모델로 특정 Vector DB에 종속되지 않는 vector
 archive를 생성합니다.
+
+이 저장소는 논문 *Fine-Tuned Embeddings in Historical RAG: Benchmark
+Performance and Expert Evaluation on the Veritable Records of the Chosŏn
+Dynasty*의 연구 재현을 지원합니다.
 
 ### 폴더 구성
 
