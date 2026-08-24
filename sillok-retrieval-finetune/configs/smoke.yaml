@@ -1,0 +1,47 @@
+# A few-step run against the bundled sample data, for checking that an
+# environment works before committing a GPU to a full run.
+#
+#   python -m sillok_ft.train --config configs/smoke.yaml
+#
+# It trains a real adapter with the real loop, only briefly and on a tiny pool,
+# so the numbers it prints mean nothing. What it proves is that the model loads,
+# the loss decreases, checkpoints are written, and evaluation completes.
+
+experiment: smoke
+tag: sample
+model_name: Qwen/Qwen3-Embedding-0.6B
+
+data_dir: data/sample
+eval_dir: data/sample/eval
+
+dtype: bfloat16
+attn_impl: sdpa                # no FlashAttention dependency for a smoke run
+grad_checkpoint: false
+
+lora_r: 32
+lora_alpha: 64
+lora_target: [q_proj, k_proj, v_proj, o_proj]
+use_rslora: true
+use_dora: false
+
+query_seq: 64
+doc_seq: 256                   # shorter than production, to keep this quick
+eval_doc_seq: 512
+
+lr: 6.0e-5
+weight_decay: 0.0
+warmup_ratio: 0.05
+grad_clip: 1.0
+tau: 0.02
+
+micro_batch: 4
+grad_accum: 2
+epochs: 1.0
+train_steps: 6                 # overrides epochs
+
+eval_every: 3
+dev_eval_n: 32
+save_every: 3
+save_adapter: true
+resume: never                  # a smoke run should always start clean
+seed: 20260526

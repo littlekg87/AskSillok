@@ -1,0 +1,21 @@
+AskSillok Research Reproducibility Package
+Copyright 2026 The Authors
+
+Original source code and documentation in this distribution are licensed
+under the Apache License, Version 2.0. See LICENSE for the full text.
+
+This license does not apply to third-party works, the original Sillok text, or
+datasets derived from that text except where explicitly stated. Their terms
+are described in the corresponding component documentation.
+
+The Qwen3-Embedding base models are published by Alibaba Cloud and are
+separate works subject to their publisher's Apache License, Version 2.0.
+
+The training and evaluation data distributed with this package, and the
+corpus and vector-archive documentation, are derived from the Veritable
+Records of the Chosŏn Dynasty, published by the National Institute of Korean
+History (https://sillok.history.go.kr) and distributed through the Korean
+Public Data Portal (https://www.data.go.kr/data/15053647/fileData.do). The
+source XML archive is not redistributed in this package. Rights to the
+original text rest with the provider; check the provider's current terms
+before redistributing the text or anything derived from it.

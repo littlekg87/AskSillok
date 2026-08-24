@@ -1,0 +1,53 @@
+# Qwen3-Embedding-0.6B, LoRA fine-tuning on the Sillok title-body pairs.
+#
+# Self-contained: every key the trainer reads is listed here. The values are the
+# ones that produced the released 0.6B adapter, so running this config against
+# the released dataset reproduces that run.
+#
+# One epoch over 266,462 training pairs at an effective batch of 256 is
+# ceil(266462 / 256) = 1,041 optimizer steps.
+
+experiment: qwen3-0.6b
+tag: prod
+model_name: Qwen/Qwen3-Embedding-0.6B
+
+data_dir: data/canonical/t2b10_seed20260526      # train.jsonl, dev.jsonl
+eval_dir: data/eval/retr20k_q3k                  # corpus.jsonl, queries.jsonl
+
+# ---- runtime -------------------------------------------------------------
+dtype: bfloat16
+attn_impl: flash_attention_2   # falls back to sdpa if unavailable
+grad_checkpoint: false         # 0.6B fits comfortably; recomputation would only cost speed
+
+# ---- LoRA ----------------------------------------------------------------
+lora_r: 32
+lora_alpha: 64
+lora_target: [q_proj, k_proj, v_proj, o_proj]
+use_rslora: true               # rank-stabilized scaling: alpha / sqrt(r), not alpha / r
+use_dora: false
+
+# ---- sequence lengths ----------------------------------------------------
+query_seq: 64                  # titles are short; p99 is well under this
+doc_seq: 1024                  # training length for bodies
+eval_doc_seq: 2048             # retrieval-time length, matched to serving
+
+# ---- optimization --------------------------------------------------------
+lr: 6.0e-5
+weight_decay: 0.0
+warmup_ratio: 0.05             # cosine schedule after warmup
+grad_clip: 1.0
+tau: 0.02                      # InfoNCE temperature
+
+# ---- batch ---------------------------------------------------------------
+micro_batch: 16                # in-batch negatives per query = micro_batch - 1
+grad_accum: 16                 # effective batch 256
+epochs: 1.0
+train_steps: 0                 # > 0 overrides epochs
+
+# ---- evaluation and checkpoints -----------------------------------------
+eval_every: 30                 # dev trajectory, for the plateau check
+dev_eval_n: 500
+save_every: 200                # permanent adapter snapshot + resumable checkpoint
+save_adapter: true
+resume: auto                   # auto | never
+seed: 20260526

@@ -1,0 +1,40 @@
+# Run outputs and merged weights are regenerated from configs and adapters.
+runs/
+merged/
+
+# The derived dataset ships compressed (data/canonical/*.jsonl.gz). Source XML
+# downloaded from the publisher, unpacked files, rebuilt splits, and evaluation
+# pools remain local and are not published from this repository.
+data/*
+!data/README.md
+!data/SHA256SUMS
+!data/sample/
+!data/canonical/
+data/canonical/*
+!data/canonical/t2b10_seed20260526/
+data/canonical/t2b10_seed20260526/*
+!data/canonical/t2b10_seed20260526/*.jsonl.gz
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.python-version
+
+# Model caches
+.cache/
+hf_cache/
+
+# Logs
+*.log
+nohup.out
+
+# Private working notes: never published, never reviewed.
+*.local.md
+
+# OS and editors
+.DS_Store
+*.swp
+.idea/
+.vscode/

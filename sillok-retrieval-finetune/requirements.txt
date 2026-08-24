@@ -1,0 +1,35 @@
+# Python dependencies for fine-tuning.
+#
+# Install PyTorch first, from the index that matches your CUDA version, then
+# install this file. torch is deliberately not pinned here because the right
+# build depends on the driver and CUDA version of the machine:
+#
+#   pip install torch --index-url https://download.pytorch.org/whl/cu124
+#   pip install -r requirements.txt
+#
+# FlashAttention-2 is optional and is also installed separately, after torch,
+# because its wheel is chosen to match the installed torch ABI:
+#
+#   pip install flash-attn --no-build-isolation
+#
+# Without it, set `attn_impl: sdpa` in the config, or let the trainer fall back
+# on its own. The results in the paper were produced with flash_attention_2.
+
+# Core training stack. These two are pinned to the versions that trained the
+# released adapters; transformers >= 4.51 is the minimum that knows the
+# Qwen3-Embedding architecture, and peft >= 0.11 the minimum with use_rslora.
+transformers==4.55.0
+peft==0.13.2
+
+accelerate>=1.0
+safetensors>=0.4.5
+huggingface_hub>=0.34
+tokenizers>=0.21
+
+numpy>=1.24
+PyYAML>=6.0
+matplotlib>=3.7          # training curves; the trainer degrades gracefully without it
+
+# Only needed when the environment sets HF_HUB_ENABLE_HF_TRANSFER=1, which some
+# GPU-rental images do. Without the package, model downloads fail outright.
+hf_transfer>=0.1.6

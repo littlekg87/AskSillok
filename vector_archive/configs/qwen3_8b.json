@@ -1,0 +1,18 @@
+{
+  "archive_name": "sillok_qwen3_8b",
+  "pipeline": "embedding-api-to-parquet",
+  "base_model": "Qwen/Qwen3-Embedding-8B",
+  "dimension": 4096,
+  "dtype": "float32",
+  "distance_metric": "cosine",
+  "normalize_embeddings": true,
+  "max_sequence_length": 2048,
+  "vector_text": "title_body",
+  "document_embedding_instruction": null,
+  "query_instruction": "Given a historical research query about the Annals of the Joseon Dynasty, retrieve relevant passages that answer the query",
+  "chunking": {
+    "max_chars": 2000,
+    "overlap_chars": 200
+  },
+  "expected_rows": 383659
+}

@@ -1,0 +1,98 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "archive_manifest.schema.json",
+  "title": "Portable Parquet Embedding Archive Manifest",
+  "type": "object",
+  "required": [
+    "archive_name",
+    "archive_format",
+    "schema_version",
+    "base_model",
+    "dimension",
+    "distance_metric",
+    "normalize_embeddings",
+    "documents",
+    "vectors"
+  ],
+  "properties": {
+    "archive_name": {"type": "string", "minLength": 1},
+    "archive_format": {"const": "portable-parquet-embedding-dataset"},
+    "schema_version": {"const": "1.0.0"},
+    "source": {"type": "string"},
+    "source_backend": {"type": "string"},
+    "base_model": {"type": "string", "minLength": 1},
+    "model_revision": {"type": ["string", "null"]},
+    "adapter_id": {"type": ["string", "null"]},
+    "adapter_revision": {"type": ["string", "null"]},
+    "dimension": {"type": "integer", "minimum": 1},
+    "distance_metric": {"enum": ["cosine", "dot", "euclidean"]},
+    "normalize_embeddings": {"type": "boolean"},
+    "document_embedding_instruction": {"type": ["string", "null"]},
+    "query_instruction": {"type": ["string", "null"]},
+    "vector_text": {"enum": ["title_body", "body"]},
+    "limit": {"type": ["integer", "null"], "minimum": 1},
+    "chunk_count": {"type": "integer", "minimum": 1},
+    "input_files": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/logicalPath"}
+    },
+    "input_file_counts": {
+      "type": "object",
+      "additionalProperties": {"type": "integer", "minimum": 0}
+    },
+    "documents": {"$ref": "#/$defs/parquetFile"},
+    "vectors": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {"$ref": "#/$defs/vectorFile"}
+    },
+    "verification": {"type": "object"},
+    "api": {
+      "type": "object",
+      "properties": {
+        "protocol": {"type": "string"},
+        "models": {"type": "object"},
+        "max_length": {"type": "integer", "minimum": 1},
+        "api_batch_size": {"type": "integer", "minimum": 1},
+        "parquet_batch_size": {"type": "integer", "minimum": 1},
+        "normalize": {"type": "boolean"},
+        "endpoint_recorded": {"const": false},
+        "authentication_recorded": {"const": false}
+      },
+      "additionalProperties": true
+    }
+  },
+  "$defs": {
+    "logicalPath": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[^/\\\\]+$"
+    },
+    "parquetFile": {
+      "type": "object",
+      "required": ["path", "rows", "format", "compression"],
+      "properties": {
+        "path": {"$ref": "#/$defs/logicalPath"},
+        "rows": {"type": "integer", "minimum": 1},
+        "format": {"const": "parquet"},
+        "compression": {"const": "zstd"}
+      },
+      "additionalProperties": true
+    },
+    "vectorFile": {
+      "allOf": [
+        {"$ref": "#/$defs/parquetFile"},
+        {
+          "type": "object",
+          "required": ["vector_size"],
+          "properties": {
+            "vector_size": {"type": "integer", "minimum": 1},
+            "variant": {"type": "string"},
+            "api_model": {"type": ["string", "null"]}
+          }
+        }
+      ]
+    }
+  },
+  "additionalProperties": true
+}

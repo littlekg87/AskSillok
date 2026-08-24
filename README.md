@@ -1,0 +1,188 @@
+# AskSillok Research Reproducibility Package
+
+[English](#english) | [한국어](#korean)
+
+---
+
+<a id="english"></a>
+
+## English
+
+[한국어로 이동](#korean)
+
+This repository brings together two reproducibility packages for historical
+retrieval research on the *Veritable Records of the Chosŏn Dynasty* (the
+Sillok). One package reproduces domain adaptation of the embedding model; the
+other builds a database-neutral vector archive with the base and adapted
+models.
+
+### Repository layout
+
+| Directory | Role | Documentation |
+| --- | --- | --- |
+| `sillok-retrieval-finetune/` | Builds the title–body training dataset, fine-tunes Qwen3 embedding models with LoRA, and reproduces retrieval evaluation. | [Open the fine-tuning README](sillok-retrieval-finetune/README.md) |
+| `vector_archive/` | Prepares retrieval chunks and builds, validates, and checksums portable Parquet vector archives without binding them to FAISS, Qdrant, S3 Vectors, or another database. | [Open the vector-archive README](vector_archive/README.md) |
+
+### How the two packages fit together
+
+~~~text
+Official Sillok XML (downloaded separately)
+  |
+  +-- Fine-tuning dataset build
+  |     -> title–body train/dev/test pairs
+  |     -> Qwen3 embedding fine-tuning
+  |     -> domain-adapted LoRA adapters
+  |
+  +-- Retrieval-corpus preparation
+        -> article-level JSONL
+        -> retrieval chunks and metadata
+                  |
+                  + base Qwen3 model
+                  + domain-adapted model / LoRA adapter
+                  v
+        portable Parquet vector archive
+                  |
+                  v
+        FAISS, Qdrant, S3 Vectors, or another vector system
+~~~
+
+The two packages share the same historical source and model family, but their
+intermediate datasets have different purposes. The fine-tuning package uses
+title–body pairs for model training and evaluation. The vector package embeds
+prepared retrieval chunks for later search; it does not directly turn the
+fine-tuning `train/dev/test` files into the vector archive.
+
+The portable archive keeps document metadata and vectors in Parquet files so
+that a researcher can choose or change the serving database without regenerating
+the embeddings solely because the database technology changed.
+
+### What is available here
+
+| Item | Availability |
+| --- | --- |
+| Fine-tuning, evaluation, and dataset-build code | Included in `sillok-retrieval-finetune/` |
+| Processed fine-tuning splits and small test samples | Included in `sillok-retrieval-finetune/data/` |
+| Fine-tuned LoRA adapters | Distributed separately; locations and checksums are documented in [models.md](sillok-retrieval-finetune/docs/models.md) |
+| Vector-archive builders, validators, schemas, configurations, and documentation | Included in `vector_archive/` |
+| Original Sillok XML archive | Not redistributed here; download it from the official source below |
+| Generated Parquet vector archive | Not included in the current GitHub code release; see the [vector-archive README](vector_archive/README.md) for current availability |
+
+### Source data
+
+The common source is the original-text XML release published by the National
+Institute of Korean History. The raw XML archive is not stored in this
+repository.
+
+- [Korean Public Data Portal dataset 15053647](https://www.data.go.kr/data/15053647/fileData.do)
+- [Official Annals of the Joseon Dynasty website](https://sillok.history.go.kr/)
+
+The exact source release, checksums, transformations, schemas, model revisions,
+and reproduction commands are documented inside the relevant component rather
+than duplicated here. Start with the fine-tuning package to reproduce model
+adaptation, or with the vector-archive package to inspect and build the portable
+archive format.
+
+### License
+
+Unless otherwise noted, the original source code and documentation in this
+repository are licensed under the Apache License 2.0. See [LICENSE](LICENSE)
+and [NOTICE](NOTICE).
+
+This license does not relicense the original Sillok text, third-party base
+models, or datasets derived from the Sillok. Their respective terms are
+described in the component documentation. Fine-tuned adapters distributed
+outside this repository must carry their own license files.
+
+[Back to language selection](#asksillok-research-reproducibility-package) |
+[한국어로 이동](#korean)
+
+---
+
+<a id="korean"></a>
+
+## 한국어
+
+[Go to English](#english)
+
+이 저장소는 조선왕조실록을 대상으로 한 역사 검색 연구의 재현 패키지 두 개를
+함께 제공합니다. 하나는 embedding 모델의 도메인 적응 과정을 재현하고, 다른
+하나는 base 모델과 adapted 모델로 특정 Vector DB에 종속되지 않는 vector
+archive를 생성합니다.
+
+### 폴더 구성
+
+| 폴더 | 역할 | 상세 문서 |
+| --- | --- | --- |
+| `sillok-retrieval-finetune/` | 제목–본문 학습 데이터셋을 구축하고, Qwen3 embedding 모델을 LoRA로 파인튜닝하며, 검색 평가를 재현합니다. | [파인튜닝 README 열기](sillok-retrieval-finetune/README.md) |
+| `vector_archive/` | 검색용 chunk를 준비하고, FAISS·Qdrant·S3 Vectors 등 특정 DB에 종속되지 않는 Parquet vector archive를 생성·검증하고 checksum을 만듭니다. | [Vector archive README 열기](vector_archive/README.md) |
+
+### 두 패키지는 어떻게 연결되는가?
+
+~~~text
+조선왕조실록 공식 XML(별도 다운로드)
+  |
+  +-- 파인튜닝 데이터 구축
+  |     -> 제목–본문 train/dev/test pair
+  |     -> Qwen3 embedding 모델 파인튜닝
+  |     -> 도메인 적응 LoRA adapter
+  |
+  +-- 검색 corpus 준비
+        -> 기사 단위 JSONL
+        -> 검색용 chunk와 metadata
+                  |
+                  + base Qwen3 모델
+                  + adapted 모델 / LoRA adapter
+                  v
+        이식 가능한 Parquet vector archive
+                  |
+                  v
+        FAISS, Qdrant, S3 Vectors 또는 다른 vector system
+~~~
+
+두 패키지는 동일한 역사 원천 자료와 모델 계열을 사용하지만, 중간 데이터의
+목적은 서로 다릅니다. 파인튜닝 패키지는 모델 학습과 평가를 위해 제목–본문
+pair를 사용합니다. Vector archive 패키지는 이후 검색에 사용할 정제된 검색용
+chunk를 embedding합니다. 따라서 파인튜닝의 `train/dev/test` 파일을 그대로
+vector archive로 변환하는 구조는 아닙니다.
+
+Portable archive는 문서 metadata와 vector를 Parquet 파일로 보관합니다. 따라서
+서비스에 사용할 Vector DB 기술을 바꾸더라도, DB가 달라졌다는 이유만으로
+embedding을 다시 생성할 필요가 없습니다.
+
+### 현재 제공하는 항목
+
+| 항목 | 제공 여부 |
+| --- | --- |
+| 파인튜닝·평가·데이터셋 구축 코드 | `sillok-retrieval-finetune/`에 포함 |
+| 가공된 파인튜닝 split과 소규모 테스트 sample | `sillok-retrieval-finetune/data/`에 포함 |
+| 파인튜닝한 LoRA adapter | 별도 배포하며 위치와 checksum은 [models.md](sillok-retrieval-finetune/docs/models.md)에 기록 |
+| Vector archive 생성·검증 코드, schema, config 및 문서 | `vector_archive/`에 포함 |
+| 조선왕조실록 원본 XML archive | 이 저장소에 포함하지 않으며 아래 공식 출처에서 다운로드 |
+| 생성된 Parquet vector archive | 현재 GitHub 코드 공개본에는 포함하지 않음. 현재 제공 범위는 [Vector archive README](vector_archive/README.md) 참고 |
+
+### 원천 데이터
+
+공통 원천 자료는 국사편찬위원회가 공개한 조선왕조실록 원문 XML입니다. 원본
+XML archive는 이 저장소에 저장하지 않습니다.
+
+- [공공데이터포털 데이터셋 15053647](https://www.data.go.kr/data/15053647/fileData.do)
+- [조선왕조실록 공식 사이트](https://sillok.history.go.kr/)
+
+사용한 정확한 원천 데이터 배포본, checksum, 변환 과정, schema, 모델 revision과
+재현 명령은 각 하위 패키지 문서에 기록되어 있습니다. 모델 적응을 재현하려면
+파인튜닝 패키지부터, 이식 가능한 vector archive 형식과 생성 과정을 확인하려면
+vector archive 패키지부터 읽으면 됩니다.
+
+### 라이선스
+
+별도로 명시하지 않은 경우 이 저장소에서 직접 작성한 코드와 문서에는 Apache
+License 2.0을 적용합니다. 자세한 내용은 [LICENSE](LICENSE)와
+[NOTICE](NOTICE)를 참고하십시오.
+
+이 라이선스는 조선왕조실록 원문, 외부 base model 또는 조선왕조실록에서 파생된
+데이터셋의 이용 조건을 변경하지 않습니다. 각각의 이용 조건은 관련 하위 패키지
+문서에 기재합니다. 이 저장소 밖에서 별도로 배포하는 파인튜닝 adapter에는 해당
+배포물 안에 별도의 라이선스 파일을 포함해야 합니다.
+
+[맨 위로 이동](#asksillok-research-reproducibility-package) |
+[Go to English](#english)

@@ -1,0 +1,19 @@
+Archive-specific retrieval fine-tuning for the Sillok
+Copyright 2026 The Authors
+
+Code in this repository is licensed under the Apache License, Version 2.0.
+See LICENSE for the full text.
+
+The models trained by this code are derived from the Qwen3-Embedding series
+published by Alibaba Cloud and are subject to that series' own license, the
+Apache License, Version 2.0.
+
+The training and evaluation data distributed with this repository are derived
+from the Veritable Records of the Chosŏn Dynasty. The source archive is not
+redistributed here; the original text is published by the National Institute
+of Korean History
+(https://sillok.history.go.kr) and distributed through the Public Data Portal
+(data.go.kr, dataset 15053647) under a "no restrictions" license. Rights to
+the original text rest with the publisher. This repository neither transfers
+nor represents those rights; check the publisher's current terms before
+redistributing the text, or anything derived from it, further.
