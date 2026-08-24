@@ -25,26 +25,51 @@ models.
 
 ### How the two packages fit together
 
-~~~text
-Official Sillok XML (downloaded separately)
-  |
-  +-- Fine-tuning dataset build
-  |     -> title–body train/dev/test pairs
-  |     -> Qwen3 embedding fine-tuning
-  |     -> domain-adapted LoRA adapters
-  |
-  +-- Retrieval-corpus preparation
-        -> article-level JSONL
-        -> retrieval chunks and metadata
-                  |
-                  + base Qwen3 model
-                  + domain-adapted model / LoRA adapter
-                  v
-        portable Parquet vector archive
-                  |
-                  v
-        FAISS, Qdrant, S3 Vectors, or another vector system
-~~~
+```mermaid
+flowchart TB
+    XML["Official Sillok XML<br/>(downloaded separately)"]
+
+    subgraph TRAIN["1. Train an embedding model for the Sillok domain"]
+        PAIR["Extract title-body pairs"]
+        SPLIT["Create train / dev / test splits"]
+        FT["Fine-tune Qwen3 Embedding<br/>with LoRA"]
+        ADAPTER["Domain-adapted<br/>LoRA adapter"]
+        PAIR --> SPLIT --> FT --> ADAPTER
+    end
+
+    subgraph CORPUS["2. Prepare the corpus that will actually be searched"]
+        ARTICLE["Article-level JSONL"]
+        CHUNK["Retrieval chunks<br/>+ historical metadata"]
+        ARTICLE --> CHUNK
+    end
+
+    XML --> PAIR
+    XML --> ARTICLE
+
+    subgraph ENCODE["3. Encode the same retrieval chunks with both models"]
+        BASE["Base Qwen3"]
+        ADAPTED["Qwen3 + LoRA adapter"]
+        BASE_VECTOR["base_vectors.parquet"]
+        LORA_VECTOR["lora_vectors.parquet"]
+        DOCUMENT["documents.parquet<br/>text + metadata"]
+        BASE --> BASE_VECTOR
+        ADAPTED --> LORA_VECTOR
+    end
+
+    CHUNK --> BASE
+    CHUNK --> ADAPTED
+    CHUNK --> DOCUMENT
+    ADAPTER -. adapter applied .-> ADAPTED
+
+    subgraph ARCHIVE["4. Build a database-neutral portable vector archive"]
+        PACKAGE["manifest.json<br/>documents.parquet<br/>base / LoRA vectors<br/>checksums"]
+    end
+
+    DOCUMENT --> PACKAGE
+    BASE_VECTOR --> PACKAGE
+    LORA_VECTOR --> PACKAGE
+    PACKAGE --> DB["FAISS · Qdrant · S3 Vectors<br/>or another vector system"]
+```
 
 The two packages share the same historical source and model family, but their
 intermediate datasets have different purposes. The fine-tuning package uses
@@ -118,26 +143,51 @@ archive를 생성합니다.
 
 ### 두 패키지는 어떻게 연결되는가?
 
-~~~text
-조선왕조실록 공식 XML(별도 다운로드)
-  |
-  +-- 파인튜닝 데이터 구축
-  |     -> 제목–본문 train/dev/test pair
-  |     -> Qwen3 embedding 모델 파인튜닝
-  |     -> 도메인 적응 LoRA adapter
-  |
-  +-- 검색 corpus 준비
-        -> 기사 단위 JSONL
-        -> 검색용 chunk와 metadata
-                  |
-                  + base Qwen3 모델
-                  + adapted 모델 / LoRA adapter
-                  v
-        이식 가능한 Parquet vector archive
-                  |
-                  v
-        FAISS, Qdrant, S3 Vectors 또는 다른 vector system
-~~~
+```mermaid
+flowchart TB
+    XML["조선왕조실록 공식 XML<br/>(공공데이터포털에서 별도 다운로드)"]
+
+    subgraph TRAIN["1. 실록 도메인에 맞는 embedding 모델 학습"]
+        PAIR["기사 제목-본문 pair 추출"]
+        SPLIT["train / dev / test 분할"]
+        FT["Qwen3 Embedding + LoRA<br/>파인튜닝"]
+        ADAPTER["도메인 적응<br/>LoRA adapter"]
+        PAIR --> SPLIT --> FT --> ADAPTER
+    end
+
+    subgraph CORPUS["2. 실제 검색 대상 corpus 준비"]
+        ARTICLE["기사 단위 JSONL"]
+        CHUNK["검색용 chunk<br/>+ 역사 metadata"]
+        ARTICLE --> CHUNK
+    end
+
+    XML --> PAIR
+    XML --> ARTICLE
+
+    subgraph ENCODE["3. 동일한 검색 chunk를 두 모델로 encoding"]
+        BASE["Base Qwen3"]
+        ADAPTED["Qwen3 + LoRA adapter"]
+        BASE_VECTOR["base_vectors.parquet"]
+        LORA_VECTOR["lora_vectors.parquet"]
+        DOCUMENT["documents.parquet<br/>원문 + metadata"]
+        BASE --> BASE_VECTOR
+        ADAPTED --> LORA_VECTOR
+    end
+
+    CHUNK --> BASE
+    CHUNK --> ADAPTED
+    CHUNK --> DOCUMENT
+    ADAPTER -. adapter 적용 .-> ADAPTED
+
+    subgraph ARCHIVE["4. DB에 종속되지 않는 portable vector archive 생성"]
+        PACKAGE["manifest.json<br/>documents.parquet<br/>base / LoRA vectors<br/>checksums"]
+    end
+
+    DOCUMENT --> PACKAGE
+    BASE_VECTOR --> PACKAGE
+    LORA_VECTOR --> PACKAGE
+    PACKAGE --> DB["FAISS · Qdrant · S3 Vectors<br/>또는 다른 vector system"]
+```
 
 두 패키지는 동일한 역사 원천 자료와 모델 계열을 사용하지만, 중간 데이터의
 목적은 서로 다릅니다. 파인튜닝 패키지는 모델 학습과 평가를 위해 제목–본문
