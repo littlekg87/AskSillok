@@ -1,6 +1,178 @@
-# AskSillok Research Reproducibility Package
+<a id="top"></a>
 
-[English](#english) | [한국어](#korean)
+# AskSillok — 조선왕조실록 AI 챗봇 · 실록 RAG
+
+**조선왕조실록에 질문하고, 답변의 근거가 되는 실록 기사와 출처를 확인하세요.**
+
+## [🚀 AskSillok 바로 사용하기 →](https://beta.asksillok.com/)
+
+**서비스 URL: [https://beta.asksillok.com/](https://beta.asksillok.com/)** · Beta
+
+AskSillok(Ask Sillok)은 조선왕조실록 AI 검색과 질의응답을 위한 **RAG 기반 역사 챗봇**입니다.
+자연어 질문으로 관련 사료를 찾고, 검색한 기록을 바탕으로 생성한 답변과 출처를 함께 살펴볼 수 있습니다.
+조선왕조실록의 인물·사건·제도를 탐색하려면 위 서비스 링크에서 시작하세요.
+
+*AskSillok is an AI chatbot for the Annals of the Joseon Dynasty (the Sillok),
+using retrieval-augmented generation (RAG) to answer historical questions with source references.*
+
+[서비스 소개](#service) · [한국어 연구 문서](#korean) · [English research documentation](#english)
+
+<a id="service"></a>
+
+## 조선왕조실록 AI로 무엇을 할 수 있나요?
+
+- **자연어로 질문하기:** 궁금한 역사적 인물, 사건, 제도를 일상적인 문장으로 질문합니다.
+- **관련 실록 기사 탐색하기:** 질문과 관련된 기록을 찾아 사료의 내용을 살펴봅니다.
+- **답변의 근거 확인하기:** AI 답변과 함께 제시된 출처를 확인하며 해석의 근거를 검토합니다.
+
+예를 들어 다음과 같은 질문으로 시작할 수 있습니다.
+
+> 세종 때 가뭄에 어떻게 대응했나요?
+>
+> 조선에서는 과거 시험을 어떻게 운영했나요?
+>
+> 실록에는 대동법에 관한 어떤 논의가 기록되어 있나요?
+
+AI 답변은 사료를 탐색하는 출발점입니다. 연구나 인용에 활용할 때에는 연결된 기사와 문맥을 직접 확인하세요.
+
+### 실록 RAG는 어떻게 작동하나요?
+
+RAG(Retrieval-Augmented Generation, 검색 증강 생성)는 질문과 관련된 자료를 검색하고,
+그 자료를 답변 생성의 근거로 사용하는 방식입니다. AskSillok의 실록 RAG는 조선왕조실록을
+검색 대상으로 삼아 역사 질문과 사료를 연결합니다.
+
+이 저장소는 서비스와 관련된 **역사 RAG 연구 재현 코드**를 공개합니다.
+Qwen3 Embedding과 LoRA를 이용한 검색 모델 파인튜닝, 검색 성능 평가,
+특정 벡터 데이터베이스에 종속되지 않는 벡터 아카이브 구축 방법을 제공합니다.
+웹 서비스를 이용하려면 별도 개발 환경을 설치하지 않고 위 링크로 접속하면 됩니다.
+공개 코드와 데이터의 정확한 제공 범위는 아래 연구 문서에서 확인할 수 있습니다.
+
+| 하고 싶은 일 | 바로가기 |
+| --- | --- |
+| 조선왕조실록 AI 챗봇 사용 | [AskSillok 서비스 열기](https://beta.asksillok.com/) |
+| 임베딩 파인튜닝 및 검색 평가 재현 | [파인튜닝 패키지](sillok-retrieval-finetune/README.md) |
+| 실록 벡터 아카이브 구축 | [벡터 아카이브 패키지](vector_archive/README.md) |
+| 원천 사료 확인 | [국사편찬위원회 조선왕조실록](https://sillok.history.go.kr/) |
+
+---
+
+<a id="korean"></a>
+
+## 한국어
+
+[Go to English](#english)
+
+이 저장소는 조선왕조실록을 대상으로 한 역사 검색 연구의 재현 패키지 두 개를
+함께 제공합니다. 하나는 embedding 모델의 도메인 적응 과정을 재현하고, 다른
+하나는 base 모델과 adapted 모델로 특정 Vector DB에 종속되지 않는 vector
+archive를 생성합니다.
+
+이 저장소는 논문 *Fine-Tuned Embeddings in Historical RAG: Benchmark
+Performance and Expert Evaluation on the Veritable Records of the Chosŏn
+Dynasty*의 연구 재현을 지원합니다.
+
+### 폴더 구성
+
+| 폴더 | 역할 | 상세 문서 |
+| --- | --- | --- |
+| `sillok-retrieval-finetune/` | 제목–본문 학습 데이터셋을 구축하고, Qwen3 embedding 모델을 LoRA로 파인튜닝하며, 검색 평가를 재현합니다. | [파인튜닝 README 열기](sillok-retrieval-finetune/README.md) |
+| `vector_archive/` | 검색용 chunk를 준비하고, FAISS·Qdrant·S3 Vectors 등 특정 DB에 종속되지 않는 Parquet vector archive를 생성·검증하고 checksum을 만듭니다. | [Vector archive README 열기](vector_archive/README.md) |
+
+### 두 패키지는 어떻게 연결되는가?
+
+```mermaid
+flowchart TB
+    XML["조선왕조실록 공식 XML<br/>(공공데이터포털에서 별도 다운로드)"]
+
+    subgraph TRAIN["1. 실록 도메인에 맞는 embedding 모델 학습"]
+        PAIR["기사 제목-본문 pair 추출"]
+        SPLIT["train / dev / test 분할"]
+        FT["Qwen3 Embedding + LoRA<br/>파인튜닝"]
+        ADAPTER["도메인 적응<br/>LoRA adapter"]
+        PAIR --> SPLIT --> FT --> ADAPTER
+    end
+
+    subgraph CORPUS["2. 실제 검색 대상 corpus 준비"]
+        ARTICLE["기사 단위 JSONL"]
+        CHUNK["검색용 chunk<br/>+ 역사 metadata"]
+        ARTICLE --> CHUNK
+    end
+
+    XML --> PAIR
+    XML --> ARTICLE
+
+    subgraph ENCODE["3. 동일한 검색 chunk를 두 모델로 encoding"]
+        BASE["Base Qwen3"]
+        ADAPTED["Qwen3 + LoRA adapter"]
+        BASE_VECTOR["base_vectors.parquet"]
+        LORA_VECTOR["lora_vectors.parquet"]
+        DOCUMENT["documents.parquet<br/>원문 + metadata"]
+        BASE --> BASE_VECTOR
+        ADAPTED --> LORA_VECTOR
+    end
+
+    CHUNK --> BASE
+    CHUNK --> ADAPTED
+    CHUNK --> DOCUMENT
+    ADAPTER -. adapter 적용 .-> ADAPTED
+
+    subgraph ARCHIVE["4. DB에 종속되지 않는 portable vector archive 생성"]
+        PACKAGE["manifest.json<br/>documents.parquet<br/>base / LoRA vectors<br/>checksums"]
+    end
+
+    DOCUMENT --> PACKAGE
+    BASE_VECTOR --> PACKAGE
+    LORA_VECTOR --> PACKAGE
+    PACKAGE --> DB["FAISS · Qdrant · S3 Vectors<br/>또는 다른 vector system"]
+```
+
+두 패키지는 동일한 역사 원천 자료와 모델 계열을 사용하지만, 중간 데이터의
+목적은 서로 다릅니다. 파인튜닝 패키지는 모델 학습과 평가를 위해 제목–본문
+pair를 사용합니다. Vector archive 패키지는 이후 검색에 사용할 정제된 검색용
+chunk를 embedding합니다. 따라서 파인튜닝의 `train/dev/test` 파일을 그대로
+vector archive로 변환하는 구조는 아닙니다.
+
+Portable archive는 문서 metadata와 vector를 Parquet 파일로 보관합니다. 따라서
+서비스에 사용할 Vector DB 기술을 바꾸더라도, DB가 달라졌다는 이유만으로
+embedding을 다시 생성할 필요가 없습니다.
+
+### 현재 제공하는 항목
+
+| 항목 | 제공 여부 |
+| --- | --- |
+| 파인튜닝·평가·데이터셋 구축 코드 | `sillok-retrieval-finetune/`에 포함 |
+| 가공된 파인튜닝 split과 소규모 테스트 sample | `sillok-retrieval-finetune/data/`에 포함 |
+| 파인튜닝한 LoRA adapter | 별도 배포하며 위치와 checksum은 [models.md](sillok-retrieval-finetune/docs/models.md)에 기록 |
+| Vector archive 생성·검증 코드, schema, config 및 문서 | `vector_archive/`에 포함 |
+| 조선왕조실록 원본 XML archive | 이 저장소에 포함하지 않으며 아래 공식 출처에서 다운로드 |
+| 생성된 Parquet vector archive | 현재 GitHub 코드 공개본에는 포함하지 않음. 현재 제공 범위는 [Vector archive README](vector_archive/README.md) 참고 |
+
+### 원천 데이터
+
+공통 원천 자료는 국사편찬위원회가 공개한 조선왕조실록 원문 XML입니다. 원본
+XML archive는 이 저장소에 저장하지 않습니다.
+
+- [공공데이터포털 데이터셋 15053647](https://www.data.go.kr/data/15053647/fileData.do)
+- [조선왕조실록 공식 사이트](https://sillok.history.go.kr/)
+
+사용한 정확한 원천 데이터 배포본, checksum, 변환 과정, schema, 모델 revision과
+재현 명령은 각 하위 패키지 문서에 기록되어 있습니다. 모델 적응을 재현하려면
+파인튜닝 패키지부터, 이식 가능한 vector archive 형식과 생성 과정을 확인하려면
+vector archive 패키지부터 읽으면 됩니다.
+
+### 라이선스
+
+별도로 명시하지 않은 경우 이 저장소에서 직접 작성한 코드와 문서에는 Apache
+License 2.0을 적용합니다. 자세한 내용은 [LICENSE](LICENSE)와
+[NOTICE](NOTICE)를 참고하십시오.
+
+이 라이선스는 조선왕조실록 원문, 외부 base model 또는 조선왕조실록에서 파생된
+데이터셋의 이용 조건을 변경하지 않습니다. 각각의 이용 조건은 관련 하위 패키지
+문서에 기재합니다. 이 저장소 밖에서 별도로 배포하는 파인튜닝 adapter에는 해당
+배포물 안에 별도의 라이선스 파일을 포함해야 합니다.
+
+[맨 위로 이동](#top) |
+[Go to English](#english)
 
 ---
 
@@ -122,125 +294,5 @@ models, or datasets derived from the Sillok. Their respective terms are
 described in the component documentation. Fine-tuned adapters distributed
 outside this repository must carry their own license files.
 
-[Back to language selection](#asksillok-research-reproducibility-package) |
+[Back to top](#top) |
 [한국어로 이동](#korean)
-
----
-
-<a id="korean"></a>
-
-## 한국어
-
-[Go to English](#english)
-
-이 저장소는 조선왕조실록을 대상으로 한 역사 검색 연구의 재현 패키지 두 개를
-함께 제공합니다. 하나는 embedding 모델의 도메인 적응 과정을 재현하고, 다른
-하나는 base 모델과 adapted 모델로 특정 Vector DB에 종속되지 않는 vector
-archive를 생성합니다.
-
-이 저장소는 논문 *Fine-Tuned Embeddings in Historical RAG: Benchmark
-Performance and Expert Evaluation on the Veritable Records of the Chosŏn
-Dynasty*의 연구 재현을 지원합니다.
-
-### 폴더 구성
-
-| 폴더 | 역할 | 상세 문서 |
-| --- | --- | --- |
-| `sillok-retrieval-finetune/` | 제목–본문 학습 데이터셋을 구축하고, Qwen3 embedding 모델을 LoRA로 파인튜닝하며, 검색 평가를 재현합니다. | [파인튜닝 README 열기](sillok-retrieval-finetune/README.md) |
-| `vector_archive/` | 검색용 chunk를 준비하고, FAISS·Qdrant·S3 Vectors 등 특정 DB에 종속되지 않는 Parquet vector archive를 생성·검증하고 checksum을 만듭니다. | [Vector archive README 열기](vector_archive/README.md) |
-
-### 두 패키지는 어떻게 연결되는가?
-
-```mermaid
-flowchart TB
-    XML["조선왕조실록 공식 XML<br/>(공공데이터포털에서 별도 다운로드)"]
-
-    subgraph TRAIN["1. 실록 도메인에 맞는 embedding 모델 학습"]
-        PAIR["기사 제목-본문 pair 추출"]
-        SPLIT["train / dev / test 분할"]
-        FT["Qwen3 Embedding + LoRA<br/>파인튜닝"]
-        ADAPTER["도메인 적응<br/>LoRA adapter"]
-        PAIR --> SPLIT --> FT --> ADAPTER
-    end
-
-    subgraph CORPUS["2. 실제 검색 대상 corpus 준비"]
-        ARTICLE["기사 단위 JSONL"]
-        CHUNK["검색용 chunk<br/>+ 역사 metadata"]
-        ARTICLE --> CHUNK
-    end
-
-    XML --> PAIR
-    XML --> ARTICLE
-
-    subgraph ENCODE["3. 동일한 검색 chunk를 두 모델로 encoding"]
-        BASE["Base Qwen3"]
-        ADAPTED["Qwen3 + LoRA adapter"]
-        BASE_VECTOR["base_vectors.parquet"]
-        LORA_VECTOR["lora_vectors.parquet"]
-        DOCUMENT["documents.parquet<br/>원문 + metadata"]
-        BASE --> BASE_VECTOR
-        ADAPTED --> LORA_VECTOR
-    end
-
-    CHUNK --> BASE
-    CHUNK --> ADAPTED
-    CHUNK --> DOCUMENT
-    ADAPTER -. adapter 적용 .-> ADAPTED
-
-    subgraph ARCHIVE["4. DB에 종속되지 않는 portable vector archive 생성"]
-        PACKAGE["manifest.json<br/>documents.parquet<br/>base / LoRA vectors<br/>checksums"]
-    end
-
-    DOCUMENT --> PACKAGE
-    BASE_VECTOR --> PACKAGE
-    LORA_VECTOR --> PACKAGE
-    PACKAGE --> DB["FAISS · Qdrant · S3 Vectors<br/>또는 다른 vector system"]
-```
-
-두 패키지는 동일한 역사 원천 자료와 모델 계열을 사용하지만, 중간 데이터의
-목적은 서로 다릅니다. 파인튜닝 패키지는 모델 학습과 평가를 위해 제목–본문
-pair를 사용합니다. Vector archive 패키지는 이후 검색에 사용할 정제된 검색용
-chunk를 embedding합니다. 따라서 파인튜닝의 `train/dev/test` 파일을 그대로
-vector archive로 변환하는 구조는 아닙니다.
-
-Portable archive는 문서 metadata와 vector를 Parquet 파일로 보관합니다. 따라서
-서비스에 사용할 Vector DB 기술을 바꾸더라도, DB가 달라졌다는 이유만으로
-embedding을 다시 생성할 필요가 없습니다.
-
-### 현재 제공하는 항목
-
-| 항목 | 제공 여부 |
-| --- | --- |
-| 파인튜닝·평가·데이터셋 구축 코드 | `sillok-retrieval-finetune/`에 포함 |
-| 가공된 파인튜닝 split과 소규모 테스트 sample | `sillok-retrieval-finetune/data/`에 포함 |
-| 파인튜닝한 LoRA adapter | 별도 배포하며 위치와 checksum은 [models.md](sillok-retrieval-finetune/docs/models.md)에 기록 |
-| Vector archive 생성·검증 코드, schema, config 및 문서 | `vector_archive/`에 포함 |
-| 조선왕조실록 원본 XML archive | 이 저장소에 포함하지 않으며 아래 공식 출처에서 다운로드 |
-| 생성된 Parquet vector archive | 현재 GitHub 코드 공개본에는 포함하지 않음. 현재 제공 범위는 [Vector archive README](vector_archive/README.md) 참고 |
-
-### 원천 데이터
-
-공통 원천 자료는 국사편찬위원회가 공개한 조선왕조실록 원문 XML입니다. 원본
-XML archive는 이 저장소에 저장하지 않습니다.
-
-- [공공데이터포털 데이터셋 15053647](https://www.data.go.kr/data/15053647/fileData.do)
-- [조선왕조실록 공식 사이트](https://sillok.history.go.kr/)
-
-사용한 정확한 원천 데이터 배포본, checksum, 변환 과정, schema, 모델 revision과
-재현 명령은 각 하위 패키지 문서에 기록되어 있습니다. 모델 적응을 재현하려면
-파인튜닝 패키지부터, 이식 가능한 vector archive 형식과 생성 과정을 확인하려면
-vector archive 패키지부터 읽으면 됩니다.
-
-### 라이선스
-
-별도로 명시하지 않은 경우 이 저장소에서 직접 작성한 코드와 문서에는 Apache
-License 2.0을 적용합니다. 자세한 내용은 [LICENSE](LICENSE)와
-[NOTICE](NOTICE)를 참고하십시오.
-
-이 라이선스는 조선왕조실록 원문, 외부 base model 또는 조선왕조실록에서 파생된
-데이터셋의 이용 조건을 변경하지 않습니다. 각각의 이용 조건은 관련 하위 패키지
-문서에 기재합니다. 이 저장소 밖에서 별도로 배포하는 파인튜닝 adapter에는 해당
-배포물 안에 별도의 라이선스 파일을 포함해야 합니다.
-
-[맨 위로 이동](#asksillok-research-reproducibility-package) |
-[Go to English](#english)
