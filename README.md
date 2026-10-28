@@ -1,25 +1,72 @@
 <a id="top"></a>
 
-# AskSillok — 조선왕조실록 AI 챗봇 · 실록 RAG
+# AskSillok — AI Chatbot for the Joseon Annals
 
-**조선왕조실록에 질문하고, 답변의 근거가 되는 실록 기사와 출처를 확인하세요.**
+**조선왕조실록 AI 챗봇 · 실록 RAG | Korean history through source-based AI search**
 
-## [🚀 AskSillok 바로 사용하기 →](https://beta.asksillok.com/)
+Ask questions about Korean history. Explore the **Annals of the Joseon Dynasty** with AI and follow the cited records behind each answer.
 
-**서비스 URL: [https://beta.asksillok.com/](https://beta.asksillok.com/)** · Beta
+조선왕조실록에 질문하고, 답변의 근거가 되는 실록 기사와 출처를 확인하세요.
 
-AskSillok(Ask Sillok)은 조선왕조실록 AI 검색과 질의응답을 위한 **RAG 기반 역사 챗봇**입니다.
-자연어 질문으로 관련 사료를 찾고, 검색한 기록을 바탕으로 생성한 답변과 출처를 함께 살펴볼 수 있습니다.
-조선왕조실록의 인물·사건·제도를 탐색하려면 위 서비스 링크에서 시작하세요.
+## [🚀 Try AskSillok in English →](https://beta.asksillok.com/?lang=en) · [한국어로 시작하기 →](https://beta.asksillok.com/)
 
-*AskSillok is an AI chatbot for the Annals of the Joseon Dynasty (the Sillok),
-using retrieval-augmented generation (RAG) to answer historical questions with source references.*
+**Live service / 서비스 URL: [beta.asksillok.com](https://beta.asksillok.com/)** · Beta · English / 한국어
 
-[서비스 소개](#service) · [한국어 연구 문서](#korean) · [English research documentation](#english)
+[English introduction](#service-english) · [한국어 서비스 소개](#service) · [English research documentation](#english) · [한국어 연구 문서](#korean)
+
+<a id="service-english"></a>
+
+## Explore Korean history with AskSillok
+
+AskSillok (Ask Sillok) is a **RAG-based AI chatbot for the Annals of the Joseon Dynasty**,
+also known as the *Veritable Records of the Chosŏn Dynasty* or the *Joseon Wangjo Sillok* (조선왕조실록).
+It connects natural-language questions about people, events, and institutions with historical records and source references.
+
+### Start in English
+
+1. **[Open the English interface](https://beta.asksillok.com/?lang=en).** No local installation or coding setup is needed to use the web service.
+2. **Ask a historical question.** Use the examples below as starting points; include a person, reign, or event to make your question more specific.
+3. **Read the answer and check its sources.** Review cited articles, select relevant records, and regenerate an answer using your selection.
+
+> How did King Sejong respond to droughts?
+>
+> How were civil service examinations conducted in the Joseon Dynasty?
+>
+> What discussions about the Daedong tax system appear in the Annals?
+
+You can switch between English and Korean using the language button at the top of the service.
+The English interface helps you navigate the service; linked historical sources may still require Korean or Classical Chinese reading skills.
+Check the cited records and their context before using an AI answer in research or a publication.
+
+### How historical RAG works
+
+**Retrieval-augmented generation (RAG)** first retrieves records relevant to a question, then uses those records as context for an AI-generated answer.
+AskSillok applies this approach to Korean historical sources, bringing semantic search and source-based question answering to the Joseon Annals.
+
+This repository provides the accompanying **historical RAG research reproducibility packages**:
+Qwen3 embedding fine-tuning with LoRA, retrieval evaluation, and portable vector archives.
+Students, researchers, and anyone curious about Korean history can start with the live service;
+developers and digital humanities researchers can explore the code and methods below.
+
+| What would you like to do? | Start here |
+| --- | --- |
+| Ask questions about Korean history | [Try AskSillok in English](https://beta.asksillok.com/?lang=en) |
+| Reproduce embedding fine-tuning and retrieval evaluation | [Fine-tuning package](sillok-retrieval-finetune/README.md) |
+| Build a portable Sillok vector archive | [Vector-archive package](vector_archive/README.md) |
+| Consult the original source archive | [National Institute of Korean History: Annals archive](https://sillok.history.go.kr/) |
+
+**Current coverage:** The Annals of Gojong and Sunjong are not yet included in the service's search corpus.
+AskSillok is an independent research service using National Institute of Korean History data, not the official Annals website.
+
+---
 
 <a id="service"></a>
 
 ## 조선왕조실록 AI로 무엇을 할 수 있나요?
+
+AskSillok(Ask Sillok)은 조선왕조실록 AI 검색과 질의응답을 위한 **RAG 기반 역사 챗봇**입니다.
+자연어 질문으로 관련 사료를 찾고, 검색한 기록을 바탕으로 생성한 답변과 출처를 함께 살펴볼 수 있습니다.
+한국어와 영어 인터페이스를 제공하며, [영어로 바로 시작](https://beta.asksillok.com/?lang=en)할 수도 있습니다.
 
 - **자연어로 질문하기:** 궁금한 역사적 인물, 사건, 제도를 일상적인 문장으로 질문합니다.
 - **관련 실록 기사 탐색하기:** 질문과 관련된 기록을 찾아 사료의 내용을 살펴봅니다.
@@ -34,6 +81,9 @@ using retrieval-augmented generation (RAG) to answer historical questions with s
 > 실록에는 대동법에 관한 어떤 논의가 기록되어 있나요?
 
 AI 답변은 사료를 탐색하는 출발점입니다. 연구나 인용에 활용할 때에는 연결된 기사와 문맥을 직접 확인하세요.
+
+현재 고종실록과 순종실록은 서비스 검색 대상에 포함되지 않습니다.
+AskSillok은 국사편찬위원회 자료를 활용한 독립 연구 서비스이며 공식 실록 사이트는 아닙니다.
 
 ### 실록 RAG는 어떻게 작동하나요?
 
