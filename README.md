@@ -195,7 +195,7 @@ embedding을 다시 생성할 필요가 없습니다.
 | 파인튜닝한 LoRA adapter | 별도 배포하며 위치와 checksum은 [models.md](sillok-retrieval-finetune/docs/models.md)에 기록 |
 | Vector archive 생성·검증 코드, schema, config 및 문서 | `vector_archive/`에 포함 |
 | 조선왕조실록 원본 XML archive | 이 저장소에 포함하지 않으며 아래 공식 출처에서 다운로드 |
-| 생성된 Parquet vector archive | 현재 GitHub 코드 공개본에는 포함하지 않음. 현재 제공 범위는 [Vector archive README](vector_archive/README.md) 참고 |
+| 생성된 Parquet vector archive | 0.6B·4B·8B 전체 데이터 다운로드 · [Hugging Face · KunhaKIM/AskSillok](https://huggingface.co/datasets/KunhaKIM/AskSillok) |
 
 ### 원천 데이터
 
@@ -316,7 +316,7 @@ the embeddings solely because the database technology changed.
 | Fine-tuned LoRA adapters | Distributed separately; locations and checksums are documented in [models.md](sillok-retrieval-finetune/docs/models.md) |
 | Vector-archive builders, validators, schemas, configurations, and documentation | Included in `vector_archive/` |
 | Original Sillok XML archive | Not redistributed here; download it from the official source below |
-| Generated Parquet vector archive | Not included in the current GitHub code release; see the [vector-archive README](vector_archive/README.md) for current availability |
+| Generated Parquet vector archive | Download the complete 0.6B, 4B and 8B archives · [Hugging Face · KunhaKIM/AskSillok](https://huggingface.co/datasets/KunhaKIM/AskSillok) |
 
 ### Source data
 

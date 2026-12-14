@@ -13,10 +13,7 @@ semantic search and retrieval research.
 
 [한국어로 이동](#korean)
 
-> **Current availability:** this GitHub repository contains the code,
-> configurations, schemas, and documentation used to build and validate the
-> archive. It does not contain the generated Parquet data. A data-download link
-> will appear here only after a versioned dataset has been publicly released.
+> Download the 0.6B, 4B and 8B Parquet archives from [Hugging Face · KunhaKIM/AskSillok](https://huggingface.co/datasets/KunhaKIM/AskSillok).
 
 ### What is this project?
 
@@ -66,8 +63,7 @@ release of the Annals of the Joseon Dynasty:
 - [Official Annals of the Joseon Dynasty website](https://sillok.history.go.kr/)
 
 The official dataset page describes XML records from the Annals of King Taejo
-through the Annals of King Cheoljong and currently labels the permitted-use
-scope as unrestricted.
+through the Annals of King Cheoljong and lists Korea Open Government License Type 1 (attribution).
 
 ### Corpus construction
 
@@ -246,7 +242,7 @@ The project separates executable source code from large research artifacts:
 | Material | Distribution | Version reference |
 | --- | --- | --- |
 | Archive-building and validation code | This GitHub repository | Git commit or release tag |
-| Generated document and vector Parquet files | A separately versioned Hugging Face Dataset, once publicly released | Dataset commit or release tag |
+| Generated document and vector Parquet files | [Hugging Face · KunhaKIM/AskSillok](https://huggingface.co/datasets/KunhaKIM/AskSillok) | Dataset commit or release tag |
 | Adapted embedding model or LoRA adapter | A separate model repository, when publicly released | Model commit or release tag |
 
 GitHub is therefore the reproducibility **code** repository, while the dataset
@@ -395,7 +391,7 @@ docs/          Code usage, numerical reproducibility, and privacy procedures
 | Configuration files | Base-model names, dimensions, text construction, query instruction, chunking parameters, and expected row counts |
 | Schema and documentation | Manifest schema, Parquet field descriptions, complete metadata dictionary, code usage, numerical-reproducibility notes, and privacy rules |
 | Historical provenance code | Earlier Qdrant generation/export scripts, isolated under <code>code/provenance/legacy_qdrant/</code> and not required by the portable workflow |
-| Generated Parquet data | Not included in this GitHub code release; a public dataset link will be added only when the data release exists |
+| Generated Parquet data | [Hugging Face · KunhaKIM/AskSillok](https://huggingface.co/datasets/KunhaKIM/AskSillok) |
 
 ### License
 
@@ -417,10 +413,7 @@ in the corresponding data and model documentation.
 
 [Go to English](#english)
 
-> **현재 공개 상태:** 이 GitHub 저장소에는 archive를 생성·검증하는 코드,
-> 설정, schema 및 문서가 들어 있습니다. 생성된 Parquet data는 포함하지
-> 않습니다. 실제 versioned dataset이 공개된 뒤에만 이 위치에 data download
-> link를 추가합니다.
+> 0.6B·4B·8B Parquet 아카이브를 다운로드할 수 있습니다. [Hugging Face · KunhaKIM/AskSillok](https://huggingface.co/datasets/KunhaKIM/AskSillok)
 
 ### 이 프로젝트는 무엇인가?
 
@@ -469,7 +462,7 @@ Vector archive는 이 가운데 검색 계층을 담당합니다. 검색 UI, 답
 - [조선왕조실록 공식 사이트](https://sillok.history.go.kr/)
 
 공식 데이터셋 페이지는 태조실록부터 철종실록까지의 XML 원문을 제공한다고
-설명하며, 현재 이용허락범위를 제한 없음으로 표시합니다.
+설명하며, 이용허락범위를 공공누리 제1유형(출처표시)으로 표시합니다.
 
 ### Corpus는 어떻게 만들었는가?
 
@@ -646,7 +639,7 @@ DB 적재용 복사본이며 null인 필드는 제외합니다. 따라서 <code>
 | 자료 | 배포 위치 | 버전 식별 방법 |
 | --- | --- | --- |
 | Archive 생성·검증 코드 | 현재 GitHub 저장소 | Git commit 또는 release tag |
-| 생성된 문서·vector Parquet 파일 | 실제 공개 시 별도의 versioned Hugging Face Dataset | Dataset commit 또는 release tag |
+| 생성된 문서·vector Parquet 파일 | [Hugging Face · KunhaKIM/AskSillok](https://huggingface.co/datasets/KunhaKIM/AskSillok) | Dataset commit 또는 release tag |
 | Adapted embedding 모델 또는 LoRA adapter | 실제 공개 시 별도의 model repository | Model commit 또는 release tag |
 
 따라서 GitHub는 재현에 필요한 **코드 저장소**이고, dataset 저장소는 내려받아
@@ -793,7 +786,7 @@ docs/          코드 사용법, 수치 재현성 및 개인정보 보호 절차
 | 설정 파일 | Base 모델명, 차원, 입력문 구성, query instruction, 청킹 설정 및 예상 행 수 |
 | Schema와 문서 | Manifest schema, Parquet field 설명, 전체 metadata 사전, 코드 사용법, 수치 재현성 설명 및 개인정보 보호 기준 |
 | 과거 생성 이력 코드 | 이전 Qdrant 생성·변환 코드를 <code>code/provenance/legacy_qdrant/</code>에 격리해 보존. 범용 workflow에는 필요하지 않음 |
-| 생성된 Parquet data | 현재 GitHub 코드 공개본에는 포함하지 않으며, 실제 data가 공개된 뒤에만 공개 dataset link를 추가 |
+| 생성된 Parquet data | [Hugging Face · KunhaKIM/AskSillok](https://huggingface.co/datasets/KunhaKIM/AskSillok) |
 
 ### 라이선스
 
