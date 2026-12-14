@@ -112,10 +112,10 @@ Qwen3 Embedding과 LoRA를 이용한 검색 모델 파인튜닝, 검색 성능 �
 
 [Go to English](#english)
 
-이 저장소는 조선왕조실록을 대상으로 한 역사 검색 연구의 재현 패키지 두 개를
-함께 제공합니다. 하나는 embedding 모델의 도메인 적응 과정을 재현하고, 다른
-하나는 base 모델과 adapted 모델로 특정 Vector DB에 종속되지 않는 vector
-archive를 생성합니다.
+이 저장소는 조선왕조실록을 대상으로 한 역사 검색 연구의 재현 패키지 세 개를
+함께 제공합니다. 각 패키지에서는 실록 자료를 활용한 임베딩 모델 미세조정,
+기본 모델과 미세조정 모델의 벡터 아카이브 생성, 전문가 평점을 이용한
+검색 성능과 평가자 간 일치도 분석을 재현할 수 있습니다.
 
 이 저장소는 논문 *Fine-Tuned Embeddings in Historical RAG: Benchmark
 Performance and Expert Evaluation on the Veritable Records of the Chosŏn
@@ -127,8 +127,9 @@ Dynasty*의 연구 재현을 지원합니다.
 | --- | --- | --- |
 | `sillok-retrieval-finetune/` | 제목–본문 학습 데이터셋을 구축하고, Qwen3 embedding 모델을 LoRA로 파인튜닝하며, 검색 평가를 재현합니다. | [파인튜닝 README 열기](sillok-retrieval-finetune/README.md) |
 | `vector_archive/` | 검색용 chunk를 준비하고, FAISS·Qdrant·S3 Vectors 등 특정 DB에 종속되지 않는 Parquet vector archive를 생성·검증하고 checksum을 만듭니다. | [Vector archive README 열기](vector_archive/README.md) |
+| `expert_evaluation/` | 한국어 질문 50개와 전문가 10명의 익명 평점 40,000건으로 검색 성능과 평가자 일치도를 재현합니다. | [전문가 평가 보충자료](expert_evaluation/README.md) |
 
-### 두 패키지는 어떻게 연결되는가?
+### 학습과 벡터 생성은 어떻게 연결되는가?
 
 ```mermaid
 flowchart TB
@@ -176,7 +177,7 @@ flowchart TB
     PACKAGE --> DB["FAISS · Qdrant · S3 Vectors<br/>또는 다른 vector system"]
 ```
 
-두 패키지는 동일한 역사 원천 자료와 모델 계열을 사용하지만, 중간 데이터의
+학습과 벡터 생성 패키지는 동일한 역사 원천 자료와 모델 계열을 사용하지만, 중간 데이터의
 목적은 서로 다릅니다. 파인튜닝 패키지는 모델 학습과 평가를 위해 제목–본문
 pair를 사용합니다. Vector archive 패키지는 이후 검색에 사용할 정제된 검색용
 chunk를 embedding합니다. 따라서 파인튜닝의 `train/dev/test` 파일을 그대로
@@ -232,11 +233,11 @@ License 2.0을 적용합니다. 자세한 내용은 [LICENSE](LICENSE)와
 
 [한국어로 이동](#korean)
 
-This repository brings together two reproducibility packages for historical
+This repository brings together three reproducibility packages for historical
 retrieval research on the *Veritable Records of the Chosŏn Dynasty* (the
-Sillok). One package reproduces domain adaptation of the embedding model; the
-other builds a database-neutral vector archive with the base and adapted
-models.
+Sillok). They cover embedding model adaptation, construction of a portable
+vector archive for base and adapted models, and analysis of retrieval quality
+and agreement from expert ratings.
 
 This repository accompanies the paper *Fine-Tuned Embeddings in Historical
 RAG: Benchmark Performance and Expert Evaluation on the Veritable Records of
@@ -248,8 +249,9 @@ the Chosŏn Dynasty*.
 | --- | --- | --- |
 | `sillok-retrieval-finetune/` | Builds the title–body training dataset, fine-tunes Qwen3 embedding models with LoRA, and reproduces retrieval evaluation. | [Open the fine-tuning README](sillok-retrieval-finetune/README.md) |
 | `vector_archive/` | Prepares retrieval chunks and builds, validates, and checksums portable Parquet vector archives without binding them to FAISS, Qdrant, S3 Vectors, or another database. | [Open the vector-archive README](vector_archive/README.md) |
+| `expert_evaluation/` | Reproduce retrieval metrics and agreement from 50 Korean questions and 40,000 anonymous ratings by ten historians. | [Expert evaluation supplement](expert_evaluation/README.md) |
 
-### How the two packages fit together
+### How training and vector generation fit together
 
 ```mermaid
 flowchart TB
@@ -297,7 +299,7 @@ flowchart TB
     PACKAGE --> DB["FAISS · Qdrant · S3 Vectors<br/>or another vector system"]
 ```
 
-The two packages share the same historical source and model family, but their
+The training and vector packages share the same historical source and model family, but their
 intermediate datasets have different purposes. The fine-tuning package uses
 title–body pairs for model training and evaluation. The vector package embeds
 prepared retrieval chunks for later search; it does not directly turn the
