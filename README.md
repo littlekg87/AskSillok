@@ -8,6 +8,10 @@ Ask questions about Korean history. Explore the **Annals of the Joseon Dynasty**
 
 조선왕조실록에 질문하고, 답변의 근거가 되는 실록 기사와 출처를 확인하세요.
 
+**공동연구진 · Research team**
+
+김근하 (Kunha Kim) · 이시헌 (Siheon Lee) · 박정희 (JeongHee Park) · 김병준 (Byungjun Kim) · 우동현 (Donghyun Woo)
+
 ## [🚀 Try AskSillok in English →](https://beta.asksillok.com/?lang=en) · [한국어로 시작하기 →](https://beta.asksillok.com/)
 
 **Live service / 서비스 URL: [beta.asksillok.com](https://beta.asksillok.com/)** · Beta · English / 한국어
