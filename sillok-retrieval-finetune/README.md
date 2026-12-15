@@ -28,9 +28,7 @@ negatives, so the fine-tuned model places a title and its body near each other
 in the shared embedding space. The repository holds the code and the dataset
 behind the paper's description of the data and the training.
 
-> The release is anonymized for peer review. Author, affiliation, and citation
-> details are withheld, and the fine-tuned adapters are available from an
-> anonymous shared folder ([docs/models.md](docs/models.md)).
+> [Model collection](https://huggingface.co/collections/bde31/sillok-retrieval-6b1fa06fbd067548dbe32631) · [Adapter downloads and checksums](docs/models.md) · [Parquet dataset](https://huggingface.co/datasets/KunhaKIM/AskSillok)
 
 ### What is in the repository
 
@@ -139,8 +137,7 @@ should not match.
 ### Released adapters
 
 The three fine-tuned models are released as LoRA adapters (35, 90, and 117 MB)
-on the frozen `Qwen3-Embedding` base models, from an anonymous shared folder
-while the paper is under review. [docs/models.md](docs/models.md) has the
+on the frozen `Qwen3-Embedding` base models, via the shared folder. [docs/models.md](docs/models.md) has the
 links, the SHA-256 of every released file, the encoding contract as twenty
 lines of code, and the merge command that rebuilds a standalone model from an
 adapter.

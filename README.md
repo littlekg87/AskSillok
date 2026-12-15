@@ -18,6 +18,25 @@ Ask questions about Korean history. Explore the **Annals of the Joseon Dynasty**
 
 [English introduction](#service-english) · [한국어 서비스 소개](#service) · [English research documentation](#english) · [한국어 연구 문서](#korean)
 
+## 연구 자료 안내 · Research resources
+
+| 자료 / Resource | 공개 위치 / Where to find it |
+|---|---|
+| 학습·검증·시험 데이터 및 코드 / Training, validation and test data with code | [GitHub · Fine-tuning](https://github.com/littlekg87/AskSillok/tree/main/sillok-retrieval-finetune) · [벡터 생성·검증 / Archive tools](https://github.com/littlekg87/AskSillok/tree/main/vector_archive) |
+| 전문가 평가 / Expert evaluation | [GitHub · 한국어 질문 50개, 검색 결과 4,000건, 익명 평점 40,000건 및 재현 코드 / 50 questions, 4,000 results, 40,000 ratings and analysis code](https://github.com/littlekg87/AskSillok/tree/main/expert_evaluation) |
+| 실록 검색 모델 3종 / Three retrieval model repositories | [이시헌 Siheon Lee · Hugging Face collection](https://huggingface.co/collections/bde31/sillok-retrieval-6b1fa06fbd067548dbe32631) |
+| 실록 문서·벡터·인명 색인 / Passages, embeddings and person indexes | [김근하 Kunha Kim · Hugging Face dataset · 11 Parquet files](https://huggingface.co/datasets/KunhaKIM/AskSillok/tree/main) |
+
+| 모델 저장소 / Model repository | 벡터 차원 / Dimensions | 데이터 폴더 / Data folder | 전문가 평가 / Expert evaluation |
+|---|---:|---|---|
+| [sillok-retrieval-0.6B](https://huggingface.co/bde31/sillok-retrieval-0.6B) | 1,024 | [sillok_qwen3_06b](https://huggingface.co/datasets/KunhaKIM/AskSillok/tree/main/sillok_qwen3_06b) · 4 files | 포함 / Yes |
+| [sillok-retrieval-4B](https://huggingface.co/bde31/sillok-retrieval-4B) | 2,560 | [sillok_qwen3_4b](https://huggingface.co/datasets/KunhaKIM/AskSillok/tree/main/sillok_qwen3_4b) · 4 files | 포함 / Yes |
+| [sillok-retrieval-8B](https://huggingface.co/bde31/sillok-retrieval-8B) | 4,096 | [sillok_qwen3_8b](https://huggingface.co/datasets/KunhaKIM/AskSillok/tree/main/sillok_qwen3_8b) · 3 files | 미포함 / No |
+
+각 폴더에는 같은 실록 구절 383,659개를 담은 문서 파일과 기본 모델 및 LoRA 모델로 각각 만든 벡터 파일이 있습니다. 0.6B와 4B 폴더에는 동일한 인명 색인도 들어 있습니다. [LoRA 어댑터 배포 링크와 체크섬](https://github.com/littlekg87/AskSillok/blob/main/sillok-retrieval-finetune/docs/models.md)
+
+Each folder contains the same 383,659 passages and two sets of document vectors, one from the base encoder and one from its LoRA-adapted counterpart. The 0.6B and 4B folders also include identical copies of the person index. [LoRA adapter links and checksums](https://github.com/littlekg87/AskSillok/blob/main/sillok-retrieval-finetune/docs/models.md)
+
 <a id="service-english"></a>
 
 ## Explore Korean history with AskSillok

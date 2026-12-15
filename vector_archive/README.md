@@ -121,9 +121,7 @@ are supplied at runtime and recorded in the generated manifest.
 
 ### What is inside an archive?
 
-The following files are **outputs of the released code**. They describe the
-data package that accompanies a future dataset release; they are not stored in
-this GitHub code repository.
+The build scripts produce the following files locally. The [published dataset](https://huggingface.co/datasets/KunhaKIM/AskSillok/tree/main) distributes the Parquet files. The manifest is a local build output.
 
 ~~~text
 manifest.json
@@ -243,7 +241,7 @@ The project separates executable source code from large research artifacts:
 | --- | --- | --- |
 | Archive-building and validation code | This GitHub repository | Git commit or release tag |
 | Generated document and vector Parquet files | [Hugging Face · KunhaKIM/AskSillok](https://huggingface.co/datasets/KunhaKIM/AskSillok) | Dataset commit or release tag |
-| Adapted embedding model or LoRA adapter | A separate model repository, when publicly released | Model commit or release tag |
+| Adapted embedding model or LoRA adapter | [Hugging Face model collection](https://huggingface.co/collections/bde31/sillok-retrieval-6b1fa06fbd067548dbe32631) | Model commit or release tag |
 
 GitHub is therefore the reproducibility **code** repository, while the dataset
 repository is the downloadable **research artifact**. No unavailable URL is
@@ -521,8 +519,7 @@ manifest에 기록됩니다.
 
 ### Archive에는 무엇이 들어 있는가?
 
-아래 파일은 **공개 코드가 생성하는 결과물**입니다. 향후 dataset 공개본의
-구조를 설명하는 것이며, 현재 GitHub 코드 저장소에 들어 있는 파일은 아닙니다.
+아래는 생성 코드를 실행하면 만들어지는 파일입니다. [공개 데이터셋](https://huggingface.co/datasets/KunhaKIM/AskSillok/tree/main)에서는 Parquet 파일을 배포하며, manifest는 로컬 생성 과정에서 만들어집니다.
 
 ~~~text
 manifest.json
@@ -640,7 +637,7 @@ DB 적재용 복사본이며 null인 필드는 제외합니다. 따라서 <code>
 | --- | --- | --- |
 | Archive 생성·검증 코드 | 현재 GitHub 저장소 | Git commit 또는 release tag |
 | 생성된 문서·vector Parquet 파일 | [Hugging Face · KunhaKIM/AskSillok](https://huggingface.co/datasets/KunhaKIM/AskSillok) | Dataset commit 또는 release tag |
-| Adapted embedding 모델 또는 LoRA adapter | 실제 공개 시 별도의 model repository | Model commit 또는 release tag |
+| Adapted embedding 모델 또는 LoRA adapter | [Hugging Face 모델 컬렉션](https://huggingface.co/collections/bde31/sillok-retrieval-6b1fa06fbd067548dbe32631) | Model commit 또는 release tag |
 
 따라서 GitHub는 재현에 필요한 **코드 저장소**이고, dataset 저장소는 내려받아
 사용하는 **연구 artifact 저장소**입니다. 아직 공개되지 않은 주소를 공개된

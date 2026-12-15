@@ -12,8 +12,9 @@ adapter.
 The three fine-tuned models of the paper are released as LoRA adapters, each
 a directory of `adapter_config.json` and `adapter_model.safetensors` (PEFT
 0.13.2 format). The adapter is what a run saves, and the merge step rebuilds
-a standalone model from it. While the submission is under anonymous review,
-the adapters are in an anonymous shared folder,
+a standalone model from it. See [Siheon Lee’s Hugging Face collection](https://huggingface.co/collections/bde31/sillok-retrieval-6b1fa06fbd067548dbe32631) for the model repositories:
+[0.6B](https://huggingface.co/bde31/sillok-retrieval-0.6B), [4B](https://huggingface.co/bde31/sillok-retrieval-4B) and [8B](https://huggingface.co/bde31/sillok-retrieval-8B).
+The checksums below refer to the adapter files in the shared folder,
 [sillok-retrieval-adapters](https://drive.google.com/drive/folders/1tmYYq6fDgNprIju0698l6VtkTGrI9gRr),
 with one sub-folder per model:
 
